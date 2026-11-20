@@ -2,11 +2,14 @@
 import { ref, onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 import TheNavbar from './components/TheNavbar.vue'
+import GhostFiber from './components/GhostFiber.vue'
+import { useTheme } from './composables/useTheme'
 import { isAppLoading } from './store'
 
 const phase = ref<'terminal' | 'welcome'>('terminal')
 const loadingLines = ref<string[]>([])
 const showCursor = ref(true)
+const { isDark } = useTheme()
 
 onMounted(() => {
   const sequence = [
@@ -113,6 +116,11 @@ onMounted(() => {
       </Transition>
     </div>
   </Transition>
+
+  <!-- Site-wide animated background -->
+  <div class="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
+    <GhostFiber v-if="!isAppLoading" glow-color="#10b981" :light-mode="!isDark" />
+  </div>
 
   <TheNavbar />
   <RouterView />
